@@ -1,0 +1,11 @@
+*.vcd
+sim
+alu_sim
+out.txt
+alu.txt
+*.out
+.DS_Store
+# Vivado
+*.jou
+*.log
+.Xil/

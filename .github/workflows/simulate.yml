@@ -1,0 +1,23 @@
+name: Simulation
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Datapath test (16 R-type instructions)
+        working-directory: src
+        run: |
+          iverilog -g2012 -o sim *.v ../tb/tb_data_path_check.v
+          vvp sim | tee out.txt
+          grep -q "ALL 16 INSTRUCTIONS PASSED" out.txt
+      - name: Exhaustive ALU test
+        working-directory: src
+        run: |
+          iverilog -g2012 -o alu_sim alu.v ../tb/tb_alu.v
+          vvp alu_sim | tee alu.txt
+          grep -q "all 2560 cases passed" alu.txt

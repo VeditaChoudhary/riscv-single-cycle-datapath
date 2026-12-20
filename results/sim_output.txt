@@ -1,0 +1,22 @@
+$ vvp (tb_data_path_check)
+PASS  add x5, x6, x7       -> 00000038
+PASS  sub x28, x29, x30    -> ffffffec
+PASS  sll x31, x28, x29    -> ffffffec
+PASS  or x8, x9, x18       -> 00000033
+PASS  and x19, x20, x21    -> 00000008
+PASS  xor x22, x23, x24    -> 00000005
+PASS  slt x25, x26, x27    -> 00000001
+PASS  srl x13, x14, x15    -> 00000000
+PASS  sra x16, x17, x10    -> 00000001
+PASS  add x6, x5, x31      -> 00000024
+PASS  or x29, x30, x31     -> fffffffc
+PASS  and x21, x22, x23    -> 00000000
+PASS  xor x12, x11, x10    -> 00000019
+PASS  sll x23, x24, x25    -> 0000000e
+PASS  sub x20, x19, x18    -> fffffff7
+PASS  or x26, x27, x28     -> ffffffff
+
+ALL 16 INSTRUCTIONS PASSED
+
+$ vvp (tb_alu)
+ALU: all 2560 cases passed
